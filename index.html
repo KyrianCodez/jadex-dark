@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jadex Properties Ltd — Building Dreams in Trinidad</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --dark: #0D0D0D;
+    --dark-2: #141414;
+    --dark-3: #1C1C1C;
+    --charcoal: #2A2A2A;
+    --stone: #8A8075;
+    --cream: #F5F0E8;
+    --white: #FAFAF7;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s;
+    mix-blend-mode: normal;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px 60px;
+    background: linear-gradient(to bottom, rgba(13,13,13,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 48px; align-items: center; }
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(250,250,247,0.65);
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    font-weight: 400;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    padding: 10px 24px;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.15em !important;
+    transition: background 0.3s, color 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--gold) !important; color: var(--dark) !important; }
+
+  /* HERO */
+  .hero {
+    height: 100vh; position: relative;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, rgba(13,13,13,0.85) 0%, rgba(13,13,13,0.3) 60%, rgba(13,13,13,0.6) 100%),
+      url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1800&q=80') center/cover no-repeat;
+    transform: scale(1.05);
+    animation: heroZoom 20s ease-out forwards;
+  }
+  @keyframes heroZoom { to { transform: scale(1); } }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 60px 100px;
+    max-width: 900px;
+  }
+  .hero-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 16px;
+    opacity: 0; animation: fadeUp 1s 0.3s forwards;
+  }
+  .hero-label::before {
+    content: ''; display: block;
+    width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    opacity: 0; animation: fadeUp 1s 0.5s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-sub {
+    margin-top: 28px;
+    font-size: 1.05rem;
+    color: rgba(250,250,247,0.65);
+    font-weight: 300;
+    max-width: 480px;
+    line-height: 1.7;
+    opacity: 0; animation: fadeUp 1s 0.7s forwards;
+  }
+  .hero-actions {
+    margin-top: 48px;
+    display: flex; gap: 20px; align-items: center;
+    opacity: 0; animation: fadeUp 1s 0.9s forwards;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 16px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: none;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-ghost {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+    transition: gap 0.3s;
+    cursor: none;
+  }
+  .btn-ghost:hover { gap: 18px; }
+  .btn-ghost::after { content: '→'; color: var(--gold); }
+
+  .hero-scroll {
+    position: absolute; right: 60px; bottom: 60px;
+    writing-mode: vertical-rl;
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(250,250,247,0.4);
+    display: flex; align-items: center; gap: 16px;
+    opacity: 0; animation: fadeUp 1s 1.2s forwards;
+  }
+  .hero-scroll::after {
+    content: ''; display: block;
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine { 0%,100%{transform:scaleY(1);transform-origin:top} 50%{transform:scaleY(0.5)} }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--dark-3);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item {
+    padding: 40px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.3s;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item:hover { background: rgba(201,168,76,0.04); }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.2rem;
+    font-weight: 500;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-top: 8px;
+  }
+
+  /* SECTION HEADER */
+  .section { padding: 120px 60px; }
+  .section-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-tag::before { content:''; width:30px; height:1px; background:var(--gold); display:block; }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+
+  /* ABOUT */
+  .about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 100px; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img {
+    width: 100%; aspect-ratio: 4/5;
+    object-fit: cover;
+    display: block;
+  }
+  .about-img-bg {
+    width: 100%; aspect-ratio: 4/5;
+    background: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900&q=80') center/cover;
+  }
+  .about-accent {
+    position: absolute;
+    bottom: -30px; right: -30px;
+    width: 200px; height: 200px;
+    background: var(--dark-3);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 24px;
+    z-index: 1;
+  }
+  .about-accent-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 600; color: var(--gold); line-height: 1;
+  }
+  .about-accent-text {
+    font-size: 0.68rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--stone); margin-top: 8px;
+  }
+  .about-body { color: rgba(250,250,247,0.65); line-height: 1.85; font-size: 0.97rem; }
+  .about-body p + p { margin-top: 20px; }
+  .about-detail {
+    margin-top: 40px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  .about-detail-item { padding: 20px; border-left: 2px solid rgba(201,168,76,0.3); }
+  .about-detail-title { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .about-detail-desc { font-size: 0.88rem; color: rgba(250,250,247,0.55); }
+
+  /* PROJECTS */
+  .projects { background: var(--dark-2); }
+  .projects-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 70px; }
+  .projects-grid { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 420px 320px; gap: 16px; }
+  .project-card {
+    position: relative; overflow: hidden; cursor: none;
+    background: var(--charcoal);
+  }
+  .project-card:nth-child(1) { grid-row: span 2; }
+  .project-card-bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .project-card:hover .project-card-bg { transform: scale(1.06); }
+  .project-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 60%);
+    transition: opacity 0.4s;
+  }
+  .project-card:hover .project-card-overlay { opacity: 0.9; }
+  .project-card-content {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 36px;
+  }
+  .project-tag { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .project-name { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 400; line-height: 1.2; }
+  .project-meta { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 8px; }
+  .project-arrow {
+    position: absolute; top: 30px; right: 30px;
+    width: 44px; height: 44px;
+    border: 1px solid rgba(201,168,76,0.5);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    opacity: 0; transform: translateY(-10px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .project-card:hover .project-arrow { opacity: 1; transform: translateY(0); }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 70px; }
+  .service-card {
+    background: var(--dark-3);
+    padding: 52px 40px;
+    transition: background 0.3s;
+    cursor: none;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.5s ease;
+  }
+  .service-card:hover::before { width: 100%; }
+  .service-card:hover { background: var(--charcoal); }
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300;
+    color: rgba(201,168,76,0.15);
+    line-height: 1; margin-bottom: 24px;
+    transition: color 0.3s;
+  }
+  .service-card:hover .service-num { color: rgba(201,168,76,0.4); }
+  .service-icon { font-size: 1.8rem; margin-bottom: 20px; }
+  .service-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 500; margin-bottom: 16px; }
+  .service-desc { font-size: 0.88rem; color: rgba(250,250,247,0.5); line-height: 1.75; }
+
+  /* TESTIMONIAL */
+  .testimonial-section {
+    background:
+      linear-gradient(rgba(13,13,13,0.88), rgba(13,13,13,0.88)),
+      url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1800&q=80') center/cover fixed;
+    padding: 140px 60px; text-align: center;
+  }
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 300;
+    font-style: italic;
+    max-width: 860px; margin: 0 auto;
+    line-height: 1.4;
+    color: var(--cream);
+  }
+  .testimonial-quote::before { content: '"'; color: var(--gold); font-size: 5rem; line-height: 0; vertical-align: -0.4em; margin-right: 8px; }
+  .testimonial-author { margin-top: 40px; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+  .testimonial-role { font-size: 0.75rem; color: var(--stone); margin-top: 6px; letter-spacing: 0.1em; }
+
+  /* CONTACT */
+  .contact { background: var(--dark-2); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; }
+  .contact-info-item { margin-bottom: 40px; }
+  .contact-info-label { font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .contact-info-val { font-size: 1.05rem; color: var(--white); }
+  .contact-form { display: flex; flex-direction: column; gap: 20px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--stone); }
+  .form-input {
+    background: var(--charcoal);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    color: var(--white);
+    padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.3s;
+    cursor: none;
+  }
+  .form-input:focus { border-bottom-color: var(--gold); }
+  .form-input::placeholder { color: rgba(255,255,255,0.2); }
+  textarea.form-input { resize: none; height: 120px; }
+  .form-submit {
+    background: var(--gold); color: var(--dark);
+    border: none; padding: 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: none; transition: background 0.3s, transform 0.3s;
+    margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); padding: 50px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--white); font-weight: 500; }
+  .footer-logo span { color: var(--gold); }
+  .footer-tagline { font-size: 0.78rem; letter-spacing: 0.12em; color: var(--stone); margin-top: 6px; }
+  .footer-links { display: flex; gap: 32px; }
+  .footer-links a { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--stone); text-decoration: none; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.2); }
+  .social-links { display: flex; gap: 16px; }
+  .social-link {
+    width: 38px; height: 38px; border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--stone); text-decoration: none; font-size: 0.8rem;
+    transition: border-color 0.3s, color 0.3s, background 0.3s;
+    cursor: none;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  /* Intersection Observer Animations */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+
+  /* Gold divider */
+  .divider { width: 60px; height: 1px; background: var(--gold); margin: 28px 0; }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">JADEX <span>Properties</span></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#services">Services</a>
+    <a href="#contact" class="nav-cta">Contact Us</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-label">Trinidad & Tobago's Premier Builder</div>
+    <h1 class="hero-title">
+      Building<br>
+      <em>Dreams</em><br>
+      Into Reality
+    </h1>
+    <p class="hero-sub">
+      Crafting exceptional homes and communities across Trinidad with precision, passion, and enduring quality since 2005.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View Our Projects</a>
+      <a href="#contact" class="btn-ghost">Get a Quote</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll to Explore</div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-num">200+</div>
+    <div class="stat-label">Homes Built</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-1">
+    <div class="stat-num">18+</div>
+    <div class="stat-label">Years Experience</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-2">
+    <div class="stat-num">12</div>
+    <div class="stat-label">Active Projects</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-3">
+    <div class="stat-num">98%</div>
+    <div class="stat-label">Client Satisfaction</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="about">
+    <div class="about-visual reveal">
+      <div class="about-img-bg"></div>
+      <div class="about-accent">
+        <div class="about-accent-num">A+</div>
+        <div class="about-accent-text">Certified<br>Construction</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-tag reveal">Our Story</div>
+      <h2 class="section-title reveal">Built on <em>trust,</em><br>refined by craft</h2>
+      <div class="divider reveal"></div>
+      <div class="about-body reveal">
+        <p>Jadex Properties Ltd. was founded with a singular vision: to provide the people of Trinidad and Tobago with homes that are not just structures, but sanctuaries — built to last generations.</p>
+        <p>From our first project in San Fernando to our landmark developments across the island, we've combined modern engineering with Caribbean sensibility to create spaces where families thrive.</p>
+      </div>
+      <div class="about-detail reveal">
+        <div class="about-detail-item">
+          <div class="about-detail-title">Quality Materials</div>
+          <div class="about-detail-desc">Only premium-grade materials sourced from certified suppliers</div>
+        </div>
+        <div class="about-detail-item">
+          <div class="about-detail-title">Timely Delivery</div>
+          <div class="about-detail-desc">97% on-time project completion record</div>
+        </div>
+        <div class="about-detail-item">
+          <div class="about-detail-title">Expert Team</div>
+          <div class="about-detail-desc">Licensed architects, engineers & craftsmen</div>
+        </div>
+        <div class="about-detail-item">
+          <div class="about-detail-title">Full Warranty</div>
+          <div class="about-detail-desc">5-year structural warranty on every home</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section projects" id="projects">
+  <div class="projects-header">
+    <div>
+      <div class="section-tag reveal">Our Portfolio</div>
+      <h2 class="section-title reveal">Featured<br><em>Projects</em></h2>
+    </div>
+    <a href="#" class="btn-ghost reveal" style="opacity:0.7">View All Projects</a>
+  </div>
+  <div class="projects-grid reveal">
+    <div class="project-card">
+      <div class="project-card-bg" style="background-image:url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200&q=80')"></div>
+      <div class="project-card-overlay"></div>
+      <div class="project-arrow">↗</div>
+      <div class="project-card-content">
+        <div class="project-tag">Residential Development</div>
+        <div class="project-name">Palmiste Gardens<br>Phase II</div>
+        <div class="project-meta">San Fernando · 48 Units · Completed 2024</div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-card-bg" style="background-image:url('https://images.unsplash.com/photo-1613977257363-707ba9348227?w=900&q=80')"></div>
+      <div class="project-card-overlay"></div>
+      <div class="project-arrow">↗</div>
+      <div class="project-card-content">
+        <div class="project-tag">Luxury Homes</div>
+        <div class="project-name">La Brea Estate</div>
+        <div class="project-meta">Pointe-à-Pierre · 12 Units · 2024</div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-card-bg" style="background-image:url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=900&q=80')"></div>
+      <div class="project-card-overlay"></div>
+      <div class="project-arrow">↗</div>
+      <div class="project-card-content">
+        <div class="project-tag">Starter Homes</div>
+        <div class="project-name">Cocoyea Village</div>
+        <div class="project-meta">Debe · 30 Units · Ongoing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div style="max-width: 600px;">
+    <div class="section-tag reveal">What We Do</div>
+    <h2 class="section-title reveal">Complete building<br><em>solutions</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-icon">🏗️</div>
+      <div class="service-title">Residential Construction</div>
+      <div class="service-desc">Custom single-family homes and housing developments designed to your lifestyle and budget, built with precision and care.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">02</div>
+      <div class="service-icon">🏘️</div>
+      <div class="service-title">Land Development</div>
+      <div class="service-desc">Full-scale land development from raw parcels to complete communities, including infrastructure, roads, and utilities.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">03</div>
+      <div class="service-icon">📐</div>
+      <div class="service-title">Design & Planning</div>
+      <div class="service-desc">Architectural design, engineering drawings, and planning approvals handled in-house by our expert team.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <div class="service-icon">🔨</div>
+      <div class="service-title">Renovations</div>
+      <div class="service-desc">Transform your existing property with structural improvements, extensions, and complete interior renovations.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">05</div>
+      <div class="service-icon">💼</div>
+      <div class="service-title">Project Management</div>
+      <div class="service-desc">End-to-end project management from site preparation through to handover, on time and within budget.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">06</div>
+      <div class="service-icon">🏡</div>
+      <div class="service-title">Properties For Sale</div>
+      <div class="service-desc">Browse our portfolio of completed homes and units ready for immediate purchase or off-plan investment.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<div class="testimonial-section">
+  <div class="testimonial-quote reveal">
+    Jadex didn't just build us a house — they built our family's future. The quality, attention to detail, and professionalism from start to finish was second to none in Trinidad.
+  </div>
+  <div class="testimonial-author reveal reveal-delay-1">Marcus & Sonia Rampersad</div>
+  <div class="testimonial-role reveal reveal-delay-2">Palmiste Gardens Homeowners</div>
+</div>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-tag reveal">Get In Touch</div>
+      <h2 class="section-title reveal">Start your<br><em>journey</em><br>with us</h2>
+      <div class="divider reveal"></div>
+      <div class="reveal">
+        <div class="contact-info-item">
+          <div class="contact-info-label">Phone</div>
+          <div class="contact-info-val">1-868-485-2339</div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-label">Email</div>
+          <div class="contact-info-val">info@jadexproperties.com</div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-label">Location</div>
+          <div class="contact-info-val">Trinidad & Tobago</div>
+        </div>
+      </div>
+      <div class="social-links reveal" style="margin-top: 40px;">
+        <a href="#" class="social-link">f</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">ig</a>
+      </div>
+    </div>
+    <div class="reveal">
+      <form class="contact-form">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" placeholder="Marcus">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" placeholder="Rampersad">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="you@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">I'm Interested In</label>
+          <select class="form-input" style="appearance:none">
+            <option value="" disabled selected>Select a service</option>
+            <option>Buying a Home</option>
+            <option>Custom Construction</option>
+            <option>Land Development</option>
+            <option>Renovation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-input" placeholder="Tell us about your project..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Enquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">JADEX <span>Properties Ltd</span></div>
+    <div class="footer-tagline">Making Your Dreams of Home Ownership a Reality</div>
+  </div>
+  <div class="footer-links">
+    <a href="#">Home</a>
+    <a href="#">Projects</a>
+    <a href="#">Properties</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 Jadex Properties Ltd.</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+  document.querySelectorAll('a, button, .project-card, .service-card, .stat-item').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; ring.style.width = '56px'; ring.style.height = '56px'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width = '12px'; cursor.style.height = '12px'; ring.style.width = '36px'; ring.style.height = '36px'; });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Prevent form submit
+  document.querySelector('.contact-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#4CAF50';
+    setTimeout(() => { btn.textContent = 'Send Enquiry'; btn.style.background = ''; }, 3000);
+  });
+</script>
+</body>
+</html>
